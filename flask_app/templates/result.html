@@ -1,0 +1,23 @@
+<!-- templates/result.html -->
+{% extends "base.html" %}
+{% block title %}Your Portfolio Recommendation{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="padding-top:25px;">
+  <div class="bg-white p-4 shadow rounded">
+    <h2 class="mb-3 text-success">Portfolio Recommendation</h2>
+    <p><strong>Suggested Portfolio:</strong></p>
+    <h4>{{ recommendation }}</h4>
+    <hr>
+    <h5>Your Details:</h5>
+    <ul>
+      <li><strong>Age Group:</strong> {{ data.age }}</li>
+      <li><strong>Annual Income:</strong> {{ data.income }}</li>
+      <li><strong>Investment Goal:</strong> {{ data.goal }}</li>
+      <li><strong>Risk Tolerance:</strong> {{ data.tolerance }}</li>
+      <li><strong>Time Horizon:</strong> {{ data.horizon }}</li>
+      <li><strong>Financial Knowledge:</strong> {{ data.knowledge }}</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

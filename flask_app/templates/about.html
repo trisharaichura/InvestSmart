@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - InvestSmart {% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-heading header-text">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h1>About Us</h1>
+        <span>Join us today</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<div class="more-info about-info py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="right-content">
+          <span>About Us</span>
+          <h2>Empowering you with <em>strategic expertise</em></h2>
+          <p>
+            For today’s fast-moving world of finance, InvestSmart helps individuals make smarter investment decisions through data-driven intelligence and personalized strategies.
+            Our platform leverages AI-powered analytics and modern portfolio theory to simplify complex financial concepts — turning data into actionable insights for every investor.
+          </p>
+          <p>
+            Whether you’re a beginner exploring your first portfolio or a seasoned investor optimizing your risk-return balance, InvestSmart gives you the clarity and confidence to invest strategically.
+            We’re committed to transparency, accessibility, and education — building tools that make intelligent investing approachable for everyone.
+          </p>
+          <a href="{{ url_for('services') }}" class="filled-button mt-3">Explore Our Services</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="left-image">
+          <img src="{{ url_for('static', filename='assets/images/about-image.jpg') }}" alt="About Finance Business" class="img-fluid rounded">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why Choose Us -->
+<div class="fun-facts bg-light py-5">
+  <div class="container">
+    <div class="section-heading text-center mb-5">
+      <h2>Why Clients <em>Trust Us</em></h2>
+      <span>Our track record speaks volumes</span>
+    </div>
+    <div class="row text-center">
+      <div class="col-md-3">
+        <div class="count-area-content">
+          <div class="count-digit">2025</div>
+          <div class="count-title">Launch Year — bringing AI-driven investing to everyone</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="count-area-content">
+          <div class="count-digit">+300</div>
+          <div class="count-title">Beta Users already optimizing portfolios with Invest Smart</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="count-area-content">
+          <div class="count-digit">97%</div>
+          <div class="count-title">Reported better clarity in learning investment risk</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="count-area-content">
+          <div class="count-digit">100%</div>
+          <div class="count-title">Loyalty to innovation, and financial literacy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

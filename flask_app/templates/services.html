@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - Finance Business{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-heading header-text">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h1>Our Services</h1>
+        <span> </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Services Tabs -->
+<div class="single-services py-5">
+  <div class="container">
+    <div class="row" id="tabs">
+      <div class="col-md-4">
+        <ul class="nav flex-column nav-pills">
+          <li><a href="#tabs-1" class="nav-link active" data-toggle="pill">Market Analysis <i class="fa fa-angle-right float-right"></i></a></li>
+          <li><a href="#tabs-2" class="nav-link" data-toggle="pill">Financial Data <i class="fa fa-angle-right float-right"></i></a></li>
+          <li><a href="#tabs-3" class="nav-link" data-toggle="pill">Your CAPM model <i class="fa fa-angle-right float-right"></i></a></li>
+          <li><a href="#tabs-4" class="nav-link" data-toggle="pill">Overall Evaluation <i class="fa fa-angle-right float-right"></i></a></li>
+        </ul>
+      </div>
+      <div class="col-md-8">
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tabs-1">
+            <img src="{{ url_for('static', filename='assets/images/single_service_01.jpg') }}" alt="" class="img-fluid mb-4">
+            <h4>Market Analysis</h4>
+            <p>Our market analysts provide real-time insights to help you make informed decisions. With deep dives into trends, competition, and forecasting, we ensure you stay ahead of the curve.</p>
+          </div>
+          <div class="tab-pane fade" id="tabs-2">
+            <img src="{{ url_for('static', filename='assets/images/single_service_02.jpg') }}" alt="" class="img-fluid mb-4">
+            <h4>Financial Data</h4>
+            <p>We provide accurate and up-to-date financial data, helping you analyze performance, plan budgets, and manage risk. Our data-driven approach supports strategic decisions.</p>
+          </div>
+          <div class="tab-pane fade" id="tabs-3">
+            <img src="{{ url_for('static', filename='assets/images/single_service_03.jpg') }}" alt="" class="img-fluid mb-4">
+            <h4>Your CAPM model</h4>
+            <p>We create a personalized Capital Asset Pricing Model (CAPM) for you based on a quick investment survey. By analyzing your risk tolerance, expected returns, and market outlook, InvestSmart builds a tailored model that helps you understand how your portfolio should perform relative to the market — empowering smarter, data-driven investing.</p>
+          </div>
+          <div class="tab-pane fade" id="tabs-4">
+            <img src="{{ url_for('static', filename='assets/images/single_service_04.jpg') }}" alt="" class="img-fluid mb-4">
+            <h4>Overall Evaluation</h4>
+            <p>Get a comprehensive assessment of your portfolio’s performance, risk exposure, and diversification. InvestSmart analyzes your holdings using real-time market data and AI insights to highlight strengths, uncover hidden risks, and guide you toward smarter investment decisions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Video Services Section -->
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12 text-center mb-4">
+      <h2>Explore the videos for better understanding</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/Mutual Funds & ETFs.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">Mutual Funds & ETFs</h5>
+          <p class="card-text">Learn about mutual funds and ETFs, their benefits, and how they fit into your investment strategy.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/The CAPM model.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">The CAPM Model</h5>
+          <p class="card-text">Understand the Capital Asset Pricing Model and its role in evaluating investment risk and return.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/What are bonds_.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">What are Bonds?</h5>
+          <p class="card-text">Discover what bonds are, how they work, and their importance in a diversified portfolio.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/What are stocks_ - PortfoIQ.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">What are Stocks?</h5>
+          <p class="card-text">An introduction to stocks, ownership, and how they can help grow your wealth.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/What is Hedge Funding_.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">What is Hedge Funding?</h5>
+          <p class="card-text">Explore the concept of hedge funds and how they differ from other investment vehicles.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/What is Market Risk.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">What is Market Risk?</h5>
+          <p class="card-text">Learn about market risk, its impact on investments, and strategies to manage it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <video class="w-100" controls>
+          <source src="{{ url_for('static', filename='assets/videos/video/WWhy risk app matters .mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">Why Risk App Matters</h5>
+          <p class="card-text">Find out why risk assessment tools are essential for smart investing and financial planning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+/* static/assets/css/custom.css */
+
+/* Header and Sub-header Theme */
+.sub-header {
+  background-color: #1f1f2e;
+  color: #ffffff;
+}
+.sub-header a,
+.sub-header i {
+  color: #ffffff !important;
+}
+
+.navbar {
+  background-color: #1f1f2e !important;
+}
+.navbar-nav .nav-link {
+  color: #ffffff !important;
+}
+.navbar-nav .nav-link:hover {
+  color: #ffd700 !important;  /* Optional: Add a nice hover */
+}
+.navbar-brand h2 {
+  color: #ffffff !important;
+}

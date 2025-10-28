@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Assessment Form{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-5 bg-light">
+          <h2 class="text-center mb-4 text-primary fw-bold">🧮 Investor Risk Assessment</h2>
+
+          <form action="/submit_form" method="POST">
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">1. What is your age group?</label>
+              <select name="age" class="form-select" required>
+                <option value="">Select</option>
+                <option>Under 25</option>
+                <option>25 – 35</option>
+                <option>36 – 50</option>
+                <option>Over 50</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">2. What is your annual income?</label>
+              <select name="income" class="form-select" required>
+                <option value="">Select</option>
+                <option>Less than $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>Over $100,000</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">3. What is your main investment goal?</label>
+              <select name="goal" class="form-select" required>
+                <option value="">Select</option>
+                <option>Retirement</option>
+                <option>Growing wealth</option>
+                <option>Saving for education</option>
+                <option>Building an emergency fund</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">4. What is your investment time horizon?</label>
+              <select name="horizon" class="form-select" required>
+                <option value="">Select</option>
+                <option>Short-term (0–3 years)</option>
+                <option>Medium-term (3–7 years)</option>
+                <option>Long-term (7+ years)</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">5. How would you describe your risk tolerance?</label>
+              <select name="risk" class="form-select" required>
+                <option value="">Select</option>
+                <option>Low – I prefer stability and minimal loss, even if returns are lower</option>
+                <option>Medium – I can handle some ups and downs for better long-term growth</option>
+                <option>High – I'm comfortable with risk if it means higher potential returns</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">6. What is your current level of financial knowledge?</label>
+              <select name="knowledge" class="form-select" required>
+                <option value="">Select</option>
+                <option>Beginner – I’m just getting started</option>
+                <option>Intermediate – I understand basic terms and strategies</option>
+                <option>Advanced – I follow markets and manage my own investments</option>
+              </select>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                ➡️ Submit & Get Portfolio Recommendation
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAPM Self-Assessment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <h1>CAPM Self-Assessment</h1>
+    <p class="lead">Quickly estimate <strong>systematic risk (β)</strong>, your <strong>portfolio beta</strong>, and <strong>expected return</strong> using the Capital Asset Pricing Model.</p>
+
+    <div class="grid">
+      <div class="left">
+        <div class="card">
+          <h2>Market Inputs</h2>
+          <div class="row">
+            <div>
+              <label>Risk-free rate, R<sub>f</sub> (%)</label>
+              <input id="rf" type="number" step="0.01" value="3" />
+            </div>
+            <div>
+              <label>Expected market return, E(R<sub>m</sub>) (%)</label>
+              <input id="rm" type="number" step="0.01" value="9" />
+            </div>
+          </div>
+          <div class="live">
+            <div>
+              <label>Market index (for live data)</label>
+              <select id="marketTicker">
+                <option value="^GSPC">S&P 500 (^GSPC)</option>
+                <option value="^NDX">NASDAQ-100 (^NDX)</option>
+                <option value="^DJI">Dow Jones (^DJI)</option>
+                <option value="^STOXX50E">EURO STOXX 50 (^STOXX50E)</option>
+                <option value="^FTSE">FTSE 100 (^FTSE)</option>
+                <option value="^NSEI">NIFTY 50 (^NSEI)</option>
+              </select>
+            </div>
+            <div>
+              <label>Risk-free source</label>
+              <select id="rfTicker">
+                <option value="^TNX">US 10Y (^TNX)</option>
+                <option value="^IRX">US 13-Week T-Bill (^IRX)</option>
+              </select>
+            </div>
+            <button class="btn" onclick="loadMarketData()">Fetch live</button>
+          </div>
+
+          <div class="flex" style="margin-top:10px">
+            <input id="verifyTicker" type="text" placeholder="Quick check a ticker, e.g., RELIANCE.NS or AAPL" style="max-width:260px"/>
+            <button class="btn small secondary" onclick="verifyTicker()">Verify ticker</button>
+            <button class="btn small secondary" onclick="autoFindFromInput()">Auto-find variants</button>
+            <span id="verifyMsg" class="muted"></span>
+          </div>
+
+          <div class="foot">Tip: Non-US symbols often need a suffix (e.g., <code>.NS</code> for NSE India, <code>.L</code> for LSE, <code>.HK</code> for HKEX). Use the verifier above to test.</div>
+        </div>
+
+        <div class="card">
+          <h2>Single Asset Calculator</h2>
+          <div class="row3">
+            <div>
+              <label>Asset ticker (optional for live β)</label>
+              <input id="tickerOne" type="text" placeholder="e.g., AAPL" />
+            </div>
+            <div>
+              <label>Asset beta (β)</label>
+              <input id="betaOne" type="number" step="0.01" value="1.2" />
+            </div>
+            <div style="align-self:end">
+              <button class="btn secondary" onclick="fetchBeta('tickerOne','betaOne')">Get β</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <div>
+              <label>Optional: Actual return (%)</label>
+              <input id="actualOne" type="number" step="0.01" placeholder="e.g., 12" />
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn" onclick="calcSingle()">Calculate</button>
+            </div>
+          </div>
+          <div id="singleOut" class="kpi"></div>
+        </div>
+
+        <div class="card">
+          <h2>Portfolio Calculator</h2>
+          <div class="muted" style="margin-bottom:8px">Add assets with weight (%) and beta (β). Weights should sum to 100%.</div>
+
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th style="width:28%">Asset name</th>
+                <th style="width:18%">Ticker (opt)</th>
+                <th style="width:18%">Weight %</th>
+                <th style="width:18%">Beta (β)</th>
+                <th style="width:18%"></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="flex" style="justify-content:space-between; margin-top:6px">
+            <button class="btn small secondary" onclick="addRow()">+ Add asset</button>
+            <div class="muted">Weights total: <span id="wtTotal" class="num">0.00%</span></div>
+          </div>
+          <div class="hr"></div>
+          <div class="row">
+            <div>
+              <label>Optional: Actual portfolio return (%)</label>
+              <input id="actualP" type="number" step="0.01" placeholder="e.g., 11" />
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:10px">
+              <button class="btn" onclick="calcPortfolio()">Calculate Portfolio</button>
+              <button class="btn secondary" onclick="demoData()">Load Demo</button>
+            </div>
+          </div>
+          <div id="portOut" class="kpi right" style="margin-top:8px"></div>
+          <div id="warn" class="alert" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card">
+          <h2>Reading Your Results</h2>
+          <div class="kpi">
+            <div class="box"><h3>β < 1</h3><p>Lower risk than market</p></div>
+            <div class="box"><h3>β ≈ 1</h3><p>Market-like risk</p></div>
+            <div class="box"><h3>β > 1</h3><p>Higher systematic risk</p></div>
+          </div>
+          <div class="hr"></div>
+          <p class="note"><strong>Risk premium</strong> = E(R) − R<sub>f</sub>. <br/>If your <em>actual</em> return &gt; CAPM E(R), you have positive <strong>alpha</strong> for the period (outperformance relative to risk). If lower, it’s negative alpha.</p>
+          <div class="hr"></div>
+          <p class="note">Weights are linear in β: β<sub>portfolio</sub> = Σ (w<sub>i</sub> × β<sub>i</sub>). Then apply CAPM using β<sub>p</sub>.</p>
+        </div>
+
+        <div class="card">
+          <h2>Quick Quiz</h2>
+          <ol style="margin-left:16px">
+            <li>If R<sub>f</sub>=2%, E(R<sub>m</sub>)=8%, and β=1.3, what is E(R)?</li>
+            <li>Your portfolio has 40% at β=1.5 and 60% at β=0.7. What is β<sub>p</sub>?</li>
+            <li>If actual return is 10% but CAPM says 8.4%, what is alpha?</li>
+          </ol>
+          <p class="muted">Check your answers using the calculators.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot">Made for learning: no data leaves your browser (API calls hit your own server).</p>
+  </div>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    function fmt(x){ return isFinite(x) ? x.toFixed(2) + '%' : '—'; }
+    function getRf(){ return parseFloat(byId('rf').value)/100; }
+    function getRm(){ return parseFloat(byId('rm').value)/100; }
+    function badge(beta){
+      const b = document.createElement('span');
+      b.className = 'pill ' + (beta<1? 'ok' : Math.abs(beta-1)<1e-9? 'warn' : 'bad');
+      b.textContent = beta<1? 'Low β' : Math.abs(beta-1)<1e-9? 'Market β' : 'High β';
+      return b;
+    }
+
+    async function loadMarketData(){
+      const market = byId('marketTicker').value;
+      const rfT = byId('rfTicker').value;
+      try{
+        const res = await fetch(`/api/market?market=${encodeURIComponent(market)}&rf=${encodeURIComponent(rfT)}`);
+        const data = await res.json();
+
+        if(Number.isFinite(data.risk_free)) byId('rf').value = Number(data.risk_free).toFixed(2);
+        const er = Number.isFinite(data.market_return_5y_cagr) ? data.market_return_5y_cagr :
+                   (Number.isFinite(data.market_return_1y) ? data.market_return_1y : null);
+        if(er !== null) byId('rm').value = Number(er).toFixed(2);
+      }catch(e){
+        alert('Could not fetch live market data.');
+      }
+    }
+
+    async function fetchBeta(tickerInputId, betaInputId){
+      const t = byId(tickerInputId).value.trim();
+      if(!t){ alert('Enter a ticker symbol first.'); return; }
+      const market = byId('marketTicker').value;
+      try{
+        const res = await fetch(`/api/beta?ticker=${encodeURIComponent(t)}&market=${encodeURIComponent(market)}&period=5y&interval=1d`);
+        const data = await res.json();
+        if(data.beta === null || data.beta === undefined){
+          alert('Could not compute beta. ' + (data.reason ? ('Reason: ' + data.reason) : ''));
+          return;
+        }
+        byId(betaInputId).value = Number(data.beta).toFixed(2);
+      }catch(e){
+        alert('Error fetching beta.');
+      }
+    }
+
+    async function verifyTicker(){
+      const t = byId('verifyTicker').value.trim();
+      const msg = byId('verifyMsg');
+      if(!t){ msg.textContent=''; return; }
+      msg.textContent = 'Checking…';
+      try{
+        const r = await fetch(`/api/ping-ticker?ticker=${encodeURIComponent(t)}&period=6mo&interval=1d`);
+        const j = await r.json();
+        if(j.ok){
+          msg.textContent = 'OK. Data points: ' + j.n_points;
+        } else {
+          msg.textContent = 'Not OK. ' + (j.reason || 'Unknown reason.');
+        }
+      }catch(e){
+        msg.textContent = 'Network error while checking.';
+      }
+    }
+
+    async function autoFindFromInput(){
+      const base = byId('verifyTicker').value.trim();
+      const msg = byId('verifyMsg');
+      if(!base){ msg.textContent = 'Enter a base name or symbol first.'; return; }
+      msg.textContent = 'Trying common variants…';
+      const found = await autoFindTicker(base);
+      if(found){
+        msg.textContent = 'Found: ' + found;
+        byId('verifyTicker').value = found;
+      }else{
+        msg.textContent = 'No common variants worked. Please look up the exact Yahoo symbol.';
+      }
+    }
+
+    async function autoFindTicker(baseName){
+      const candidates = [
+        baseName,
+        `${baseName}.NS`, `${baseName}.BO`,
+        `${baseName}.L`, `${baseName}.TO`,
+        `${baseName}.DE`, `${baseName}.PA`,
+        `${baseName}.HK`, `${baseName}.T`,
+        `${baseName}.AX`
+      ];
+      for (const c of candidates){
+        try{
+          const r = await fetch(`/api/ping-ticker?ticker=${encodeURIComponent(c)}&period=6mo&interval=1d`);
+          const j = await r.json();
+          if (j && j.ok) return c;
+        }catch(_){}
+      }
+      return null;
+    }
+
+    function calcSingle(){
+      const rf = getRf(), rm = getRm();
+      const beta = parseFloat(byId('betaOne').value);
+      if(!isFinite(beta)){ alert('Enter a valid beta for the asset.'); return; }
+      const exp = (rf + beta*(rm - rf))*100;
+      const rp = exp - rf*100;
+      const actual = parseFloat(byId('actualOne').value);
+
+      const out = byId('singleOut');
+      out.innerHTML = '';
+      const kpis = [
+        {h:'Expected return (CAPM)', v: fmt(exp)},
+        {h:'Risk premium', v: fmt(rp)},
+        {h:'Beta (β)', v: beta.toFixed(2)}
+      ];
+      kpis.forEach(k=>{
+        const box=document.createElement('div'); box.className='box';
+        const h=document.createElement('h3'); h.textContent=k.h; const p=document.createElement('p'); p.textContent=k.v; box.append(h,p);
+        out.append(box);
+      });
+      const b = badge(beta); out.append(b);
+
+      if(isFinite(actual)){
+        const alpha = (actual - exp);
+        const p = document.createElement('div');
+        p.className='foot';
+        p.innerHTML = `Alpha vs CAPM: <strong class="${alpha>=0?'success':'danger'}">${fmt(alpha)}</strong>`;
+        out.append(p);
+      }
+    }
+
+    function addRow(name='', ticker='', w='', beta=''){
+      const tr = document.createElement('tr');
+      const uid = Math.random().toString(36).slice(2,8);
+      tr.innerHTML = `
+        <td><input type="text" placeholder="e.g., US Tech ETF" value="\${name}"/></td>
+        <td><input id="t_\${uid}" type="text" placeholder="e.g., AAPL" value="\${ticker}"/></td>
+        <td><input type="number" step="0.01" placeholder="e.g., 40" value="\${w}" oninput="recalcWeights()"/></td>
+        <td><input id="b_\${uid}" type="number" step="0.01" placeholder="e.g., 1.2" value="\${beta}"/></td>
+        <td class="flex">
+          <button class="btn small secondary" onclick="fetchBeta('t_\${uid}','b_\${uid}')">Get β</button>
+          <button class="btn small secondary" onclick="this.closest('tr').remove(); recalcWeights()">Remove</button>
+        </td>
+      `;
+      byId('rows').append(tr);
+      recalcWeights();
+    }
+
+    function recalcWeights(){
+      const rows = [...byId('rows').querySelectorAll('tr')];
+      let sum = 0;
+      rows.forEach(r=>{
+        const w = parseFloat(r.children[2].querySelector('input').value);
+        if(isFinite(w)) sum += w;
+      });
+      byId('wtTotal').textContent = sum.toFixed(2) + '%';
+      const warn = byId('warn');
+      if(Math.abs(sum - 100) > 0.01){
+        warn.style.display='block';
+        warn.textContent = 'Weights total is ' + sum.toFixed(2) + '%. Adjust to 100% for an accurate portfolio beta.';
+      } else {
+        warn.style.display='none';
+      }
+    }
+
+    function calcPortfolio(){
+      const rf = getRf(), rm = getRm();
+      const rows = [...byId('rows').querySelectorAll('tr')];
+      if(rows.length===0){ alert('Add at least one asset.'); return; }
+      let wsum = 0, betaP = 0, valid = true;
+      rows.forEach(r=>{
+        const w = parseFloat(r.children[2].querySelector('input').value);
+        const b = parseFloat(r.children[3].querySelector('input').value);
+        if(!isFinite(w) || !isFinite(b)) valid = false;
+        wsum += isFinite(w)? w : 0;
+        betaP += (isFinite(w)&&isFinite(b)? (w/100)*b : 0);
+      });
+      if(!valid){ alert('Please enter valid weights and betas for all assets.'); return; }
+      if(Math.abs(wsum-100)>0.01){
+        if(!confirm('Weights do not sum to ~100%. Continue anyway?')) return;
+      }
+      const exp = (rf + betaP*(rm - rf))*100;
+      const rp = exp - rf*100;
+      const actual = parseFloat(byId('actualP').value);
+
+      const out = byId('portOut');
+      out.innerHTML = '';
+      const kpis = [
+        {h:'Portfolio beta (βₚ)', v: betaP.toFixed(3)},
+        {h:'Expected return (CAPM)', v: fmt(exp)},
+        {h:'Risk premium', v: fmt(rp)}
+      ];
+      kpis.forEach(k=>{
+        const box=document.createElement('div'); box.className='box';
+        const h=document.createElement('h3'); h.textContent=k.h; const p=document.createElement('p'); p.textContent=k.v; box.append(h,p);
+        out.append(box);
+      });
+      out.append(badge(betaP));
+
+      if(isFinite(actual)){
+        const alpha = (actual - exp);
+        const p = document.createElement('div');
+        p.className='foot';
+        p.innerHTML = `Alpha vs CAPM: <strong class="${alpha>=0?'success':'danger'}">${fmt(alpha)}</strong>`;
+        out.append(p);
+      }
+    }
+
+    function demoData(){
+      byId('rows').innerHTML='';
+      addRow('Blue-chip ETF', 'VTI', 50, 0.9);
+      addRow('Growth Stock', 'AAPL', 30, 1.4);
+      addRow('Dividend Fund', 'VYM', 20, 0.6);
+      recalcWeights();
+    }
+
+    addRow('US Index', 'SPY', 60, 1.0);
+    addRow('Intl Value', 'EFV', 40, 0.7);
+    recalcWeights();
+  </script>
+</body>
+</html>

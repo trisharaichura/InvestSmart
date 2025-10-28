@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-section" style="padding-top: 100px; background-color: #f8f9fa; min-height: 100vh;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>Welcome, {{ name }}</h2>
+      <p class="lead">Explore your learning dashboard</p>
+    </div>
+
+    <div class="row">
+      <!-- Trading Topic -->
+      <div class="col-md-6 mb-4">
+        <div class="card shadow h-100">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h4 class="card-title">📈 Trading</h4>
+              <p class="card-text">Understand market dynamics, technical indicators, chart patterns, and strategies for smarter investment decisions.</p>
+            </div>
+            <button class="btn btn-primary mt-3 w-100" data-bs-toggle="collapse" data-bs-target="#tradingContent">
+              Show Trading Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Management Topic -->
+      <div class="col-md-6 mb-4">
+        <div class="card shadow h-100">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h4 class="card-title">🛡️ Risk Management</h4>
+              <p class="card-text">Learn how to manage portfolio risk, diversify investments, and understand concepts like VaR, drawdown, and stop-loss.</p>
+            </div>
+            <button class="btn btn-primary mt-3 w-100" data-bs-toggle="collapse" data-bs-target="#riskContent">
+              Show Risk Management Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Trading Content -->
+    <div class="collapse" id="tradingContent">
+      <div class="card card-body mb-4 border-primary">
+        <h5>📘 Trading Overview</h5>
+
+        <h6><strong>1. Introduction to Stock Markets</strong></h6>
+        <p>
+          The stock market is where investors buy and sell ownership stakes in companies—known as shares or stocks.
+          It connects businesses seeking capital with investors looking for returns.
+          When a company “goes public,” it issues shares through an IPO, allowing individuals to invest in its growth.
+          Prices in the stock market fluctuate based on supply and demand, company performance, global events,
+          and investor sentiment. Understanding these movements is the foundation of informed trading.
+        </p>
+
+        <h6><strong>2. Reading Candlestick Charts</strong></h6>
+        <p>
+          Candlestick charts visually represent price movements over time.
+          Each candlestick shows the opening, closing, highest, and lowest prices for a given period.
+          Green (or white) candles indicate upward momentum, while red (or black) candles show declines.
+          Recognizing patterns such as hammers, dojis, or engulfing candles helps traders predict trend reversals
+          or continuations with greater confidence.
+        </p>
+
+        <h6><strong>3. Support & Resistance</strong></h6>
+        <p>
+          Support and resistance are key price levels where assets tend to pause or reverse.
+          <strong>Support</strong> acts as a floor where buying increases to prevent further decline,
+          while <strong>resistance</strong> acts as a ceiling that limits upward movement.
+          Identifying these zones allows traders to plan entry (buy near support) and exit (sell near resistance)
+          strategies effectively, based on recurring market psychology.
+        </p>
+
+        <h6><strong>4. Technical Indicators (RSI, MACD)</strong></h6>
+        <p>
+          Technical indicators use mathematical formulas derived from price and volume data to assess momentum and timing.
+          The <strong>RSI (Relative Strength Index)</strong> gauges whether a stock is overbought or oversold using a 0–100 scale,
+          while the <strong>MACD (Moving Average Convergence Divergence)</strong> compares moving averages to identify
+          trend direction and potential reversals. These indicators help determine optimal times to buy, hold, or sell.
+        </p>
+
+        <h6><strong>5. Basic vs Advanced Strategies</strong></h6>
+        <p>
+          Trading strategies vary based on experience and risk tolerance.
+          <strong>Basic strategies</strong> focus on long-term investing, diversification, and simple patterns—ideal for beginners.
+          <strong>Advanced strategies</strong> involve short-term methods like swing trading or algorithmic models,
+          which leverage data and automation for quicker profits but carry higher risk.
+          Understanding both helps traders align their approach with personal financial goals.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- Collapsible Risk Content -->
+    <div class="collapse" id="riskContent">
+      <div class="card card-body mb-4 border-success">
+        <h5>📕 Risk Management Overview</h5>
+
+        <h6><strong>1. Why Risk Management Matters</strong></h6>
+        <p>
+          Risk management is one of the most crucial aspects of investing.
+          It focuses on protecting your capital before chasing profits.
+          Every trade carries some level of uncertainty, and without a strategy to control losses,
+          even successful traders can face setbacks.
+          Effective risk management ensures that one bad trade never wipes out your entire portfolio.
+          The goal isn’t to avoid risk—it’s to manage it intelligently.
+        </p>
+
+        <h6><strong>2. Diversification Strategies</strong></h6>
+        <p>
+          Diversification means spreading your investments across different asset classes,
+          industries, or geographic regions to reduce exposure to any single source of risk.
+          When one investment underperforms, others may offset those losses.
+          For example, holding both technology stocks and government bonds can balance potential returns
+          and create a more stable portfolio.
+          It’s one of the most effective ways to protect long-term gains.
+        </p>
+
+        <h6><strong>3. Value at Risk (VaR)</strong></h6>
+        <p>
+          Value at Risk (VaR) is a statistical measure that estimates how much you could lose
+          on an investment or portfolio over a given time frame with a certain level of confidence.
+          For instance, a 5% one-day VaR of $1,000 means there’s only a 5% chance of losing more than $1,000 in a day.
+          VaR helps traders and institutions quantify potential losses and make data-driven decisions about exposure.
+        </p>
+
+        <h6><strong>4. Stop-loss and Position Sizing</strong></h6>
+        <p>
+          A stop-loss order automatically sells an asset when its price falls to a predefined level,
+          helping traders limit losses without constantly monitoring the market.
+          Position sizing determines how much capital to allocate to each trade based on risk tolerance.
+          Together, these techniques protect your portfolio by balancing risk and reward on every single trade.
+        </p>
+
+        <h6><strong>5. Risk vs Reward Ratios</strong></h6>
+        <p>
+          The risk-to-reward ratio compares the potential loss of a trade to its expected profit.
+          For example, a 1:3 ratio means you risk $1 to gain $3.
+          Successful traders often look for opportunities with favorable ratios that justify the risk.
+          Over time, consistently taking trades with higher reward potential and smaller losses leads to
+          stronger portfolio performance and better capital efficiency.
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('capm_home') }}" class="btn btn-success me-2">Go to CAPM</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+    </div>
+
+</section>
+
+<!-- Include Bootstrap 5 JS if not already in base.html -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}
